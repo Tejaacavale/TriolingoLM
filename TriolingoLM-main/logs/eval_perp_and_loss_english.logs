@@ -1,0 +1,19 @@
+Loading and tokenizing test set from /scratch/aditya.mishra/lma/processed_english/test.jsonl
+--- Running evaluation on the test set ---
+
+--- Evaluation Metrics ---
+{
+  "eval_loss": 3.6600964069366455,
+  "eval_model_preparation_time": 0.0029,
+  "eval_runtime": 2380.8546,
+  "eval_samples_per_second": 31.243,
+  "eval_steps_per_second": 3.906,
+  "perplexity": 38.86508955495287
+}
+--------------------------
+
+💡 What these metrics mean:
+  - Eval Loss (3.6601): This is the cross-entropy loss on the test set. Lower is better. It measures the average negative log-likelihood of the true next tokens in the test data.
+  - Perplexity (38.8651): This is the exponentiation of the loss. It's a more intuitive measure of how 'surprised' the model is by the test data. A perplexity of 50 means the model, on average, had to choose between 50 likely next tokens. Lower is better.
+
+--- Evaluation complete! ---

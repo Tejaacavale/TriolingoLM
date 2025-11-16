@@ -1,0 +1,40 @@
+digraph DevanagariFSA {
+    rankdir=LR;
+    node [shape=circle, style=filled, fillcolor="#FFEAEA", fontname="Helvetica", fontsize=14];
+    
+    // States
+    START [label="START", fillcolor="#FFEAEA"];
+    CONSONANT_ADDED;
+    VOWEL_ADDED;
+    VIRAMA_ADDED;
+    VOWEL_SIGN_ADDED;
+    
+    // Transitions
+    
+    // START State: 50/50 choice
+    START -> CONSONANT_ADDED [label="CONSONANT (50%)"];
+    START -> VOWEL_ADDED [label="VOWEL (50%)"];
+    
+    // CONSONANT_ADDED State: 70% Vowel Sign, 10% Virama, 5% Diacritic, 15% New Syllable
+    CONSONANT_ADDED -> VOWEL_SIGN_ADDED [label="VOWEL_SIGN (70%)"];
+    CONSONANT_ADDED -> VIRAMA_ADDED [label="VIRAMA (10%)"];
+    CONSONANT_ADDED -> CONSONANT_ADDED [label="DIACRITIC (5%)"];
+    // New Syllable (15%) is split into two paths
+    CONSONANT_ADDED -> CONSONANT_ADDED [label="NEW_CONSONANT (7.5%)"];
+    CONSONANT_ADDED -> VOWEL_ADDED [label="NEW_VOWEL (7.5%)"];
+    
+    // VOWEL_ADDED State: 10% Diacritic, 90% New Syllable
+    VOWEL_ADDED -> VOWEL_ADDED [label="DIACRITIC (10%)"];
+    // New Syllable (90%) is split into two paths
+    VOWEL_ADDED -> CONSONANT_ADDED [label="NEW_CONSONANT (45%)"];
+    VOWEL_ADDED -> VOWEL_ADDED [label="NEW_VOWEL (45%)"];
+
+    // VIRAMA_ADDED State: Must be followed by a consonant
+    VIRAMA_ADDED -> CONSONANT_ADDED [label="CONSONANT (100%)"];
+    
+    // VOWEL_SIGN_ADDED State: 10% Diacritic, 90% New Syllable
+    VOWEL_SIGN_ADDED -> VOWEL_SIGN_ADDED [label="DIACRITIC (10%)"];
+    // New Syllable (90%) is split into two paths
+    VOWEL_SIGN_ADDED -> CONSONANT_ADDED [label="NEW_CONSONANT (45%)"];
+    VOWEL_SIGN_ADDED -> VOWEL_ADDED [label="NEW_VOWEL (45%)"];
+}

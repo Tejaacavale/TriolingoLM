@@ -1,0 +1,14 @@
+datasets==3.6.0
+indic_nlp_library==0.92
+indicnlp==0.0.1
+nltk==3.9.1
+numpy==2.3.3
+peft==0.14.0
+scikit_learn==1.7.2
+sentencepiece==0.2.0
+torch==2.8.0
+tqdm==4.67.1
+transformers==4.56.1
+trl==0.23.0
+unsloth==2025.9.4
+wandb==0.21.4
